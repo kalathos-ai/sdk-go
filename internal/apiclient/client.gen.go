@@ -160,7 +160,7 @@ type ServerEventRequest struct {
 	// Headers Request headers. Only an allow-list is kept (Signature*, From, X-Agent, Accept, Accept-Language, Referer, Sec-CH-UA*, Sec-Fetch-*, Cloudflare/HUMAN bot verdicts); at most 32, values over 2048 bytes are dropped. A request with Signature and Signature-Input also keeps up to 16 headers its Web Bot Auth signature covers (never Cookie, Authorization or X-Kalathos-*).
 	Headers *map[string]string `json:"headers,omitempty"`
 
-	// Ip Client address as resolved by the trusted server SDK; used for detection (IP-range verification).
+	// Ip Client address as resolved by the trusted server SDK.
 	Ip     *string `json:"ip,omitempty"`
 	Method string  `json:"method"`
 

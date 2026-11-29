@@ -213,7 +213,7 @@
             "type": "object"
           },
           "ip": {
-            "description": "Client address as resolved by the trusted server SDK; used for detection (IP-range verification).",
+            "description": "Client address as resolved by the trusted server SDK.",
             "maxLength": 64,
             "type": "string"
           },
