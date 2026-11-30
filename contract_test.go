@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 	"runtime"
 	"testing"
+	"time"
 
 	"github.com/santhosh-tekuri/jsonschema/v6"
 )
@@ -37,7 +38,7 @@ func repoOpenAPI(t *testing.T) *jsonschema.Schema {
 
 func TestServerEventsBatchMatchesOpenAPI(t *testing.T) {
 	schema := repoOpenAPI(t)
-	var captured []byte
+	bodies := make(chan []byte, 4)
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusAccepted)
 	}))
@@ -50,11 +51,11 @@ func TestServerEventsBatchMatchesOpenAPI(t *testing.T) {
 		BatchSize:       1,
 		FlushIntervalMs: 60_000,
 		HTTPClient: &http.Client{Transport: roundTripperFunc(func(req *http.Request) (*http.Response, error) {
-			var err error
-			captured, err = readBody(req)
+			body, err := readBody(req)
 			if err != nil {
 				return nil, err
 			}
+			bodies <- body
 			return &http.Response{StatusCode: http.StatusAccepted, Body: http.NoBody, Header: make(http.Header)}, nil
 		})},
 	})
@@ -71,7 +72,11 @@ func TestServerEventsBatchMatchesOpenAPI(t *testing.T) {
 		w.WriteHeader(http.StatusOK)
 	})).ServeHTTP(rec, req)
 	_ = c.Flush(context.Background())
-	if len(captured) == 0 {
+	// A full batch is sent by a background drain that Flush does not wait for.
+	var captured []byte
+	select {
+	case captured = <-bodies:
+	case <-time.After(5 * time.Second):
 		t.Fatal("no body captured")
 	}
 	inst, err := jsonschema.UnmarshalJSON(bytes.NewReader(captured))
