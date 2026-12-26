@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- Fixed: seeds with links to an uppercase host name (`https://Shop.Example.com/…`) were rejected.
+- Fixed: a seed whose links contain an apostrophe (`/products/kid's-shoe`, or `&#39;` in seeds published earlier) was rejected and not rendered.
+
 ## 0.2.0
 
 - **Breaking:** `FetcherSeedsConfig` takes `SecretKey` (a `kl_sk_…` key with `seeds:read`) instead of

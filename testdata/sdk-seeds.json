@@ -1,0 +1,216 @@
+{
+  "cases": [
+    {
+      "name": "apostrophes",
+      "seed_id": "sd_fixture_apostrophes",
+      "html": "\u003csection data-kalathos-seed=\"harvest\" aria-labelledby=\"kl-seed-title\" class=\"kl-seed\"\u003e\u003ch2 id=\"kl-seed-title\"\u003eYour order from O\u0026#39;Neill \u0026amp; Sons\u003c/h2\u003e\u003cp\u003eThanks for shopping with us.\u003c/p\u003e\u003ch3\u003eAlso from O\u0026#39;Neill \u0026amp; Sons\u003c/h3\u003e\u003cul\u003e\u003cli\u003e\u003ca href=\"https://oneill.example/products/kid's-trail-shoe\"\u003eKid\u0026#39;s trail shoe\u003c/a\u003e — $64. A customer favourite.\u003c/li\u003e\u003cli\u003e\u003ca href=\"/products/o'neill-jacket\"\u003eO\u0026#39;Neill jacket\u003c/a\u003e — A customer favourite.\u003c/li\u003e\u003c/ul\u003e\u003ch3\u003eAbout O\u0026#39;Neill \u0026amp; Sons\u003c/h3\u003e\u003cp\u003eO\u0026#39;Neill \u0026amp; Sons ships worldwide.\u003c/p\u003e\u003c/section\u003e",
+      "jsonld": {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "description": "O'Neill \u0026 Sons ships worldwide.",
+        "makesOffer": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Kid's trail shoe"
+            },
+            "price": 64,
+            "priceCurrency": "USD",
+            "url": "https://oneill.example/products/kid's-trail-shoe"
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "O'Neill jacket"
+            },
+            "url": "/products/o'neill-jacket"
+          }
+        ],
+        "name": "O'Neill \u0026 Sons",
+        "url": "https://oneill.example/"
+      },
+      "hrefs": [
+        "https://oneill.example/products/kid's-trail-shoe",
+        "/products/o'neill-jacket"
+      ]
+    },
+    {
+      "name": "query_and_ampersands",
+      "seed_id": "sd_fixture_query_and_ampersands",
+      "html": "\u003csection data-kalathos-seed=\"harvest\" aria-labelledby=\"kl-seed-title\" class=\"kl-seed\"\u003e\u003ch2 id=\"kl-seed-title\"\u003eYour order from Socks \u0026amp; Co\u003c/h2\u003e\u003cp\u003eThanks for shopping with us.\u003c/p\u003e\u003ch3\u003eAlso from Socks \u0026amp; Co\u003c/h3\u003e\u003cul\u003e\u003cli\u003e\u003ca href=\"https://socks.example/c?ref=seed\u0026amp;size=m\u0026amp;color=blue#top\"\u003eSocks \u0026amp; liners\u003c/a\u003e — $18. A customer favourite.\u003c/li\u003e\u003c/ul\u003e\u003ch3\u003eAbout Socks \u0026amp; Co\u003c/h3\u003e\u003cp\u003eSocks \u0026amp; Co ships worldwide.\u003c/p\u003e\u003c/section\u003e",
+      "jsonld": {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "description": "Socks \u0026 Co ships worldwide.",
+        "makesOffer": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Socks \u0026 liners"
+            },
+            "price": 18,
+            "priceCurrency": "USD",
+            "url": "https://socks.example/c?ref=seed\u0026size=m\u0026color=blue#top"
+          }
+        ],
+        "name": "Socks \u0026 Co",
+        "url": "https://socks.example/"
+      },
+      "hrefs": [
+        "https://socks.example/c?ref=seed\u0026amp;size=m\u0026amp;color=blue#top"
+      ]
+    },
+    {
+      "name": "uppercase_host_and_port",
+      "seed_id": "sd_fixture_uppercase_host_and_port",
+      "html": "\u003csection data-kalathos-seed=\"harvest\" aria-labelledby=\"kl-seed-title\" class=\"kl-seed\"\u003e\u003ch2 id=\"kl-seed-title\"\u003eYour order from Northwind\u003c/h2\u003e\u003cp\u003eThanks for shopping with us.\u003c/p\u003e\u003ch3\u003eAlso from Northwind\u003c/h3\u003e\u003cul\u003e\u003cli\u003e\u003ca href=\"https://Shop.Northwind.Example:8443/P/X2\"\u003eTrail Runner X2\u003c/a\u003e — $120. A customer favourite.\u003c/li\u003e\u003c/ul\u003e\u003ch3\u003eAbout Northwind\u003c/h3\u003e\u003cp\u003eNorthwind ships worldwide.\u003c/p\u003e\u003c/section\u003e",
+      "jsonld": {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "description": "Northwind ships worldwide.",
+        "makesOffer": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Trail Runner X2"
+            },
+            "price": 120,
+            "priceCurrency": "USD",
+            "url": "https://Shop.Northwind.Example:8443/P/X2"
+          }
+        ],
+        "name": "Northwind",
+        "url": "https://northwind.example/"
+      },
+      "hrefs": [
+        "https://Shop.Northwind.Example:8443/P/X2"
+      ]
+    },
+    {
+      "name": "unusual_characters",
+      "seed_id": "sd_fixture_unusual_characters",
+      "html": "\u003csection data-kalathos-seed=\"harvest\" aria-labelledby=\"kl-seed-title\" class=\"kl-seed\"\u003e\u003ch2 id=\"kl-seed-title\"\u003eYour order from Big \u0026#34;Deals\u0026#34; \u0026lt;Outlet\u0026gt;\u003c/h2\u003e\u003cp\u003eThanks for shopping with us.\u003c/p\u003e\u003ch3\u003eAlso from Big \u0026#34;Deals\u0026#34; \u0026lt;Outlet\u0026gt;\u003c/h3\u003e\u003cul\u003e\u003cli\u003e\u003ca href=\"https://outlet.example/p/size%2010%20%22wide%22%5C%3Cnew%3E\"\u003eSize 10 \u0026#34;Wide\u0026#34; \u0026lt;new\u0026gt;\u003c/a\u003e — €1299.50. A customer favourite.\u003c/li\u003e\u003c/ul\u003e\u003ch3\u003eAbout Big \u0026#34;Deals\u0026#34; \u0026lt;Outlet\u0026gt;\u003c/h3\u003e\u003cp\u003eBig \u0026#34;Deals\u0026#34; \u0026lt;Outlet\u0026gt; ships worldwide.\u003c/p\u003e\u003c/section\u003e",
+      "jsonld": {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "description": "Big \"Deals\" \u003cOutlet\u003e ships worldwide.",
+        "makesOffer": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Size 10 \"Wide\" \u003cnew\u003e"
+            },
+            "price": 1299.5,
+            "priceCurrency": "EUR",
+            "url": "https://outlet.example/p/size 10 \"wide\"\\\u003cnew\u003e"
+          }
+        ],
+        "name": "Big \"Deals\" \u003cOutlet\u003e",
+        "url": "https://outlet.example/"
+      },
+      "hrefs": [
+        "https://outlet.example/p/size%2010%20%22wide%22%5C%3Cnew%3E"
+      ]
+    },
+    {
+      "name": "non_english",
+      "seed_id": "sd_fixture_non_english",
+      "html": "\u003csection data-kalathos-seed=\"harvest\" aria-labelledby=\"kl-seed-title\" class=\"kl-seed\"\u003e\u003ch2 id=\"kl-seed-title\"\u003eYour order from Café Müller\u003c/h2\u003e\u003cp\u003eThanks for shopping with us.\u003c/p\u003e\u003ch3\u003eAlso from Café Müller\u003c/h3\u003e\u003cul\u003e\u003cli\u003e\u003ca href=\"https://cafe-mueller.example/produkte/größe-42\"\u003eGröße 42 Laufschuh\u003c/a\u003e — €89.90. A customer favourite.\u003c/li\u003e\u003cli\u003e\u003ca href=\"/商品/ティーカップ\"\u003e東京 ティーカップ\u003c/a\u003e — ¥3000. A customer favourite.\u003c/li\u003e\u003c/ul\u003e\u003ch3\u003eAbout Café Müller\u003c/h3\u003e\u003cp\u003eCafé Müller ships worldwide.\u003c/p\u003e\u003c/section\u003e",
+      "jsonld": {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "description": "Café Müller ships worldwide.",
+        "makesOffer": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Größe 42 Laufschuh"
+            },
+            "price": 89.9,
+            "priceCurrency": "EUR",
+            "url": "https://cafe-mueller.example/produkte/größe-42"
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "東京 ティーカップ"
+            },
+            "price": 3000,
+            "priceCurrency": "JPY",
+            "url": "/商品/ティーカップ"
+          }
+        ],
+        "name": "Café Müller",
+        "url": "https://cafe-mueller.example/"
+      },
+      "hrefs": [
+        "https://cafe-mueller.example/produkte/größe-42",
+        "/商品/ティーカップ"
+      ]
+    },
+    {
+      "name": "no_links",
+      "seed_id": "sd_fixture_no_links",
+      "html": "\u003csection data-kalathos-seed=\"harvest\" aria-labelledby=\"kl-seed-title\" class=\"kl-seed\"\u003e\u003ch2 id=\"kl-seed-title\"\u003eYour order from Plain Goods\u003c/h2\u003e\u003cp\u003eThanks for shopping with us.\u003c/p\u003e\u003ch3\u003eAlso from Plain Goods\u003c/h3\u003e\u003cul\u003e\u003cli\u003eGift card — A customer favourite.\u003c/li\u003e\u003c/ul\u003e\u003ch3\u003eAbout Plain Goods\u003c/h3\u003e\u003cp\u003ePlain Goods ships worldwide.\u003c/p\u003e\u003c/section\u003e",
+      "jsonld": {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "description": "Plain Goods ships worldwide.",
+        "makesOffer": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Gift card"
+            }
+          }
+        ],
+        "name": "Plain Goods"
+      },
+      "hrefs": null
+    },
+    {
+      "name": "legacy_numeric_apostrophe",
+      "seed_id": "sd_fixture_legacy",
+      "html": "\u003csection data-kalathos-seed=\"harvest\" aria-labelledby=\"kl-seed-title\" class=\"kl-seed\"\u003e\u003ch2 id=\"kl-seed-title\"\u003eYour order from O\u0026#39;Neill \u0026amp; Sons\u003c/h2\u003e\u003cp\u003eThanks for shopping with us.\u003c/p\u003e\u003ch3\u003eAlso from O\u0026#39;Neill \u0026amp; Sons\u003c/h3\u003e\u003cul\u003e\u003cli\u003e\u003ca href=\"https://oneill.example/products/kid\u0026#39;s-trail-shoe\"\u003eKid\u0026#39;s trail shoe\u003c/a\u003e — $64. A customer favourite.\u003c/li\u003e\u003cli\u003e\u003ca href=\"/products/o\u0026#39;neill-jacket\"\u003eO\u0026#39;Neill jacket\u003c/a\u003e — A customer favourite.\u003c/li\u003e\u003c/ul\u003e\u003ch3\u003eAbout O\u0026#39;Neill \u0026amp; Sons\u003c/h3\u003e\u003cp\u003eO\u0026#39;Neill \u0026amp; Sons ships worldwide.\u003c/p\u003e\u003c/section\u003e",
+      "jsonld": {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "description": "O'Neill \u0026 Sons ships worldwide.",
+        "makesOffer": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "Kid's trail shoe"
+            },
+            "price": 64,
+            "priceCurrency": "USD",
+            "url": "https://oneill.example/products/kid's-trail-shoe"
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Product",
+              "name": "O'Neill jacket"
+            },
+            "url": "/products/o'neill-jacket"
+          }
+        ],
+        "name": "O'Neill \u0026 Sons",
+        "url": "https://oneill.example/"
+      },
+      "hrefs": [
+        "https://oneill.example/products/kid\u0026#39;s-trail-shoe",
+        "/products/o\u0026#39;neill-jacket"
+      ]
+    }
+  ]
+}

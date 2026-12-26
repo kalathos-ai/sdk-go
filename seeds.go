@@ -589,10 +589,16 @@ func escAttr(s string) string {
 	return strings.ReplaceAll(s, ">", "&gt;")
 }
 
+var (
+	hrefApostrophe = regexp.MustCompile(`(?i)&#(?:39|x27);`)
+	hrefUnsafe     = regexp.MustCompile(`(?i)[\s\\]|&#|&[a-z]+;`)
+	hrefAbsolute   = regexp.MustCompile(`(?i)^https?://[a-z0-9.-]+(:\d+)?(/|$|\?|#)`)
+)
+
 func safeHref(raw string) bool {
-	v := strings.ReplaceAll(raw, "&amp;", "&")
-	v = strings.TrimSpace(v)
-	if regexp.MustCompile(`[\s\\]|&#|&[a-z]+;`).MatchString(v) {
+	v := hrefApostrophe.ReplaceAllString(raw, "'")
+	v = strings.TrimSpace(strings.ReplaceAll(v, "&amp;", "&"))
+	if hrefUnsafe.MatchString(v) {
 		return false
 	}
 	if strings.HasPrefix(v, "/") && !strings.HasPrefix(v, "//") {
@@ -601,7 +607,7 @@ func safeHref(raw string) bool {
 	if v == "/" {
 		return true
 	}
-	return regexp.MustCompile(`^https?://[a-z0-9.-]+(:\d+)?(/|$|\?|#)`).MatchString(v)
+	return hrefAbsolute.MatchString(v)
 }
 
 func ldScript(jsonld map[string]interface{}) string {
