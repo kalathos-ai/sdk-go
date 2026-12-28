@@ -193,7 +193,7 @@ type SeedsServerResolveParams struct {
 	// Goal Goal id of the page being rendered; matched like the goal of GET /v1/seeds/resolve.
 	Goal *string `form:"goal,omitempty" json:"goal,omitempty"`
 
-	// Path Path of the page being rendered; seeds of the field's URL-matcher goals that match it are resolved too.
+	// Path Path of the page being rendered; seeds of the field's URL-matcher goals that match it are resolved too, then seeds placed on the page by page_url.
 	Path      *string `form:"path,omitempty" json:"path,omitempty"`
 	Archetype *string `form:"archetype,omitempty" json:"archetype,omitempty"`
 }

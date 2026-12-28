@@ -423,12 +423,12 @@
             }
           },
           {
-            "description": "Path of the page being rendered; seeds of the field's URL-matcher goals that match it are resolved too.",
+            "description": "Path of the page being rendered; seeds of the field's URL-matcher goals that match it are resolved too, then seeds placed on the page by page_url.",
             "explode": false,
             "in": "query",
             "name": "path",
             "schema": {
-              "description": "Path of the page being rendered; seeds of the field's URL-matcher goals that match it are resolved too.",
+              "description": "Path of the page being rendered; seeds of the field's URL-matcher goals that match it are resolved too, then seeds placed on the page by page_url.",
               "maxLength": 2048,
               "type": "string"
             }
