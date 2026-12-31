@@ -11,6 +11,8 @@ Server middleware for Go (`net/http`, Echo, Chi, etc.) that:
 go get kalathos.ai/sdk-go@latest
 ```
 
+Go 1.25 or later. Documentation: [kalathos.ai/docs](https://kalathos.ai/docs#server).
+
 ```go
 import kalathos "kalathos.ai/sdk-go"
 ```
